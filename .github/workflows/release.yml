@@ -1,9 +1,13 @@
 name: Release Build
 
+permissions:
+  contents: write
+
 on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 jobs:
   build:
@@ -27,6 +31,12 @@ jobs:
 
       - name: Build App Bundle (AAB)
         run: flutter build appbundle --release --no-shrink
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wordrop-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
 
       - name: Create Release
         uses: softprops/action-gh-release@v1
